@@ -1,9 +1,35 @@
-import { FieldArray, useForm } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import FormField from '../components/shared/FormField'
 
 const fields = [
-  { name: 'name', label: 'Name', type: 'text', requiredMessage: 'Name is required' },
-  { name: 'username', label: 'Username', type: 'text', requiredMessage: 'Username is required' },
+  {
+    name: 'name',
+    label: 'Name',
+    type: 'text',
+    requiredMessage: 'Name is required',
+    minLength: {
+      value: 3,
+      message: 'Name must be at least 3 characters',
+    },
+    maxLength: {
+      value: 30,
+      message: 'Name must be  less than 30 characters',
+    },
+  },
+  {
+    name: 'username',
+    label: 'Username',
+    type: 'text',
+    requiredMessage: 'Username is required',
+    minLength: {
+      value: 3,
+      message: 'Username must be at least 3 characters',
+    },
+    maxLength: {
+        value :30,
+        message: 'Username must be less than 30 characters',
+    }
+  },
   { name: 'email', label: 'Email', type: 'email', requiredMessage: 'Email is required' },
   { name: 'phone', label: 'Phone', type: 'tel', requiredMessage: 'Phone is required' },
 ]
