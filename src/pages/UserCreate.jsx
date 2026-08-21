@@ -2,6 +2,11 @@ import { useForm } from "react-hook-form"
 import FormField from '../components/shared/FormField'
 import { useMutation } from "@tanstack/react-query"
 import { createUser } from "../api/user.api"
+import toast from "react-hot-toast"
+import { Navigate } from "react-router"
+
+
+//react toast and react hot toast
 
 const fields = [
   {
@@ -44,10 +49,12 @@ function UserCreate() {
 
   onSuccess: (data) => {
     console.log("User created successfully:", data)
+    toast.success("sucess");
   },
 
   onError: (error) => {
     console.log("Error:", error)
+    toast.error("err");
   },
 })
 
