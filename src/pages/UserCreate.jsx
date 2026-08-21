@@ -1,8 +1,23 @@
 import React from 'react'
+import { useForm } from "react-hook-form"
 
 function UserCreate() {
+
+    const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm()
+//   const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
+
+  function onSubmit(data){
+    console.log(data)
+  }
+
+  console.log(errors)
+
   return (
-    <form className="mx-auto max-w-lg space-y-5 rounded-lg bg-white p-6 shadow-sm">
+    <form className="mx-auto max-w-lg space-y-5 rounded-lg bg-white p-6 shadow-sm" onSubmit={handleSubmit(onSubmit)}>
       <h1 className="text-2xl font-bold text-slate-900">Create user</h1>
 
       <div>
@@ -14,7 +29,7 @@ function UserCreate() {
           id="name"
           name="name"
           type="text"
-          required
+          {...register("name" , {required : "Name is required"})}
         />
       </div>
 
@@ -27,7 +42,7 @@ function UserCreate() {
           id="username"
           name="username"
           type="text"
-          required
+          {...register("username" , {required : "username is required"})}
         />
       </div>
 
@@ -40,7 +55,7 @@ function UserCreate() {
           id="email"
           name="email"
           type="email"
-          required
+          {...register("email" , {required : "Email is required"})}
         />
       </div>
 
@@ -52,8 +67,8 @@ function UserCreate() {
           className="w-full rounded-md border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
           id="phone"
           name="phone"
-          type="tel"
-          required
+          type="number"
+          {...register("phone" , {required : "Phone is required"})}
         />
       </div>
 
